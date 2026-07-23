@@ -266,17 +266,6 @@ class LongRunningTask: BaseTask {
 }
 ```
 
-## 已知问题
-
-以下问题已通过测试用例记录，待后续版本修复：
-
-| 问题 | 位置 | 描述 |
-|------|------|------|
-| `cancel()` 无法取消执行中的任务 | `BaseTask.cancel()` | `guard _isExecuting == false` 导致执行中的任务无法响应取消 |
-| `finish()` 在已取消任务上不生效 | `BaseTask.finish()` | `guard _isCancelled == false` 导致取消后调用 `finish()` 无效，可能造成队列阻塞 |
-| `removeTask()` 状态不一致 | `TaskQueue.removeTask()` | 先调用 `cancelTask()` 再调用 `finishTask()`，后者被 guard 拦截，`isFinished` 永远为 `false` |
-| `cancelAll()` 语义错误 | `TaskQueue.cancelAll()` | 对执行中任务调用 `finishTask()` 而非 `cancelTask()`，导致任务被标记为 finished 而非 cancelled |
-
 ## 测试
 
 运行测试套件：
